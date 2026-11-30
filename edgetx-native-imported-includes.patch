@@ -1,0 +1,15 @@
+--- a/cmake/NativeTargets.cmake
++++ b/cmake/NativeTargets.cmake
+@@ -1,4 +1,12 @@
+ 
++# Emit include directories of imported targets as -I instead of -isystem.
++# Some imported targets (e.g. SDL2::SDL2 from sdl2-compat, Qt) list /usr/include;
++# as -isystem it is moved in front of the libstdc++ include directories and
++# <cstdlib> then fails with "stdlib.h: No such file or directory" in #include_next.
++# This is set here, and not only via -D on the command line, because the
++# superbuild only forwards variables whose help string is the default one.
++set(CMAKE_NO_SYSTEM_FROM_IMPORTED ON)
++
+ option(DISABLE_COMPANION "Disable building companion and simulators" OFF)
+ 
+ if(NOT DISABLE_COMPANION)

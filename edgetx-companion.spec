@@ -20,6 +20,7 @@ Patch4: edgetx-disable-appimage.patch
 Patch6: build-simulator.sh.patch
 Patch7: edgetx-miniz.patch
 Patch8: edgetx-rs_dfu.patch
+Patch9: edgetx-native-imported-includes.patch
 
 BuildRequires: cmake
 BuildRequires: make
