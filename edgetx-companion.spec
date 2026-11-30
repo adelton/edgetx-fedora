@@ -21,6 +21,7 @@ Patch6: build-simulator.sh.patch
 %if 0%{?fedora} >= 43
 Patch7: edgetx-miniz.patch
 %endif
+Patch8: edgetx-sdl2-include.patch
 
 BuildRequires: cmake
 BuildRequires: make

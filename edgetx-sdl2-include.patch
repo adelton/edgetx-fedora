@@ -1,0 +1,20 @@
+--- a/cmake/NativeTargets.cmake
++++ b/cmake/NativeTargets.cmake
+@@ -23,6 +23,17 @@ if(Qt5Core_FOUND OR FOX_FOUND)
+   set(SDL2_BUILDING_LIBRARY YES)  # this prevents FindSDL from appending SDLmain lib to the results, which we don't want
+   find_package("SDL2")
+   if(SDL2_FOUND)
++    # sdl2-compat lists the system include dir (/usr/include) in SDL2_INCLUDE_DIRS and in
++    # SDL2::SDL2 INTERFACE_INCLUDE_DIRECTORIES; passing it as -isystem breaks #include_next
++    # in libstdc++ (<cstdlib> cannot find <stdlib.h>), so drop it.
++    list(REMOVE_ITEM SDL2_INCLUDE_DIRS "/usr/include")
++    if(TARGET SDL2::SDL2)
++      get_target_property(_sdl2_inc SDL2::SDL2 INTERFACE_INCLUDE_DIRECTORIES)
++      if(_sdl2_inc)
++        list(REMOVE_ITEM _sdl2_inc "/usr/include")
++        set_target_properties(SDL2::SDL2 PROPERTIES INTERFACE_INCLUDE_DIRECTORIES "${_sdl2_inc}")
++      endif()
++    endif()
+     # find_package("SDL2") does not set a variable holding the path to the location of the SDL2 shared library
+     find_file(SDL2_LIB_PATH
+               NAMES
