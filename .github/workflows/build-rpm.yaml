@@ -2,10 +2,7 @@
 name: EdgeTX Companion rpm
 
 on:
-  push:
   pull_request:
-  schedule:
-    - cron: '23 2 1 * *'
   workflow_dispatch:
     inputs:
       fedora:
