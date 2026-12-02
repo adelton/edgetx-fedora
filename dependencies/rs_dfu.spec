@@ -2,7 +2,7 @@
 %bcond check 1
 
 Name:           rs_dfu
-Version:        0.7.0
+Version:        0.7.3
 Release:        %autorelease
 Summary:        USB Device Firmware Upgrade (DFU) implementation based on nusb crate
 

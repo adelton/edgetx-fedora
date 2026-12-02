@@ -1,8 +1,8 @@
 diff --git a/cmake/FetchRsDfu.cmake b/cmake/FetchRsDfu.cmake
-index 5880a71f49..1adf5f51fc 100644
+index 42b63256da..1adf5f51fc 100644
 --- a/cmake/FetchRsDfu.cmake
 +++ b/cmake/FetchRsDfu.cmake
-@@ -1,40 +1,4 @@
+@@ -1,44 +1,4 @@
  # Fetch rs_dfu
  cmake_minimum_required(VERSION 3.14)
  
@@ -27,7 +27,11 @@ index 5880a71f49..1adf5f51fc 100644
 -  message(FATAL_ERROR "Unsupported architecture: ${CMAKE_SYSTEM_PROCESSOR}")
 -endif()
 -
--set(RS_DFU_BASE_URL "https://github.com/EdgeTX/rs-dfu/releases/latest/download")
+-if(NOT RS_DFU_VERSION)
+-  message(FATAL_ERROR "RS_DFU_VERSION is not set")
+-endif()
+-
+-set(RS_DFU_BASE_URL "https://github.com/EdgeTX/rs-dfu/releases/download/${RS_DFU_VERSION}")
 -set(RS_DFU_FILENAME "rs_dfu-${RS_DFU_ARCH}-${RS_DFU_PLATFORM}")
 -set(RS_DFU_URL "${RS_DFU_BASE_URL}/${RS_DFU_FILENAME}.tar.gz")
 -

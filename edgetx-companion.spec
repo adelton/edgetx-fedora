@@ -2,7 +2,7 @@
 Summary: EdgeTX Companion
 Name: edgetx-companion
 
-Version: 2.12.5
+Version: 2.12.6
 Release: %autorelease
 License: GPLv2
 URL: https://edgetx.org/
@@ -75,6 +75,7 @@ tools/build-companion.sh "$(pwd)" "$(pwd)/%{_vpath_builddir}"
 %{_libdir}/%{name}/libedgetx-c14-simulator.so
 %{_libdir}/%{name}/libedgetx-commando8-simulator.so
 %{_libdir}/%{name}/libedgetx-el18-simulator.so
+%{_libdir}/%{name}/libedgetx-gx10-simulator.so
 %{_libdir}/%{name}/libedgetx-gx12-simulator.so
 %{_libdir}/%{name}/libedgetx-gx15-simulator.so
 %{_libdir}/%{name}/libedgetx-f16-simulator.so
